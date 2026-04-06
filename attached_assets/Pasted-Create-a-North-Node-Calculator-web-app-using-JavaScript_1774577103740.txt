@@ -1,0 +1,125 @@
+Create a North Node Calculator web app using JavaScript (frontend + backend).
+
+GOAL:
+Build a highly accurate astrology calculator using FREE APIs with a fallback calculation system.
+
+-----------------------------------
+1. INPUT FORM
+-----------------------------------
+Fields:
+- Your Name (required)
+
+- Birth Date (required)
+
+- Birth Time (required)
+- Birth City (autocomplete using OpenStreetMap Nominatim API)
+- Timezone (auto detect using browser)
+- Node Type:
+  - Mean Node (default)
+  - True Node
+
+-----------------------------------
+2. CITY AUTOCOMPLETE
+-----------------------------------
+Use OpenStreetMap Nominatim API:
+https://nominatim.openstreetmap.org/search?format=json&q={city}
+
+- Show dropdown suggestions
+- On select, store:
+  - Latitude
+  - Longitude
+
+-----------------------------------
+3. PRIMARY API (FREE)
+-----------------------------------
+Use this free ephemeris API:
+
+https://api.astronomyapi.com/ (use free/demo tier if available)
+
+OR fallback to:
+https://api.ipgeolocation.io/astronomy (free plan)
+
+If API returns moon node longitude → use it directly.
+
+-----------------------------------
+4. FALLBACK CALCULATION (IMPORTANT)
+-----------------------------------
+If API fails OR no node data available:
+
+STEP 1: Convert date to Julian Date
+
+JD = (Date in UTC formula)
+
+STEP 2: Convert to Julian Centuries:
+
+T = (JD - 2451545.0) / 36525
+
+STEP 3: Calculate Mean North Node longitude:
+
+lambda = 259.183275 - 19.3418142 * T - 0.0000106 * T * T
+
+STEP 4: Normalize:
+
+lambda = ((lambda % 360) + 360) % 360
+
+-----------------------------------
+5. TRUE NODE ADJUSTMENT
+-----------------------------------
+If "True Node" selected:
+Add small correction:
+
+lambda = lambda + (1.5 * Math.sin(T))
+
+-----------------------------------
+6. ZODIAC CONVERSION
+-----------------------------------
+Create array:
+
+const signs = [
+"Aries","Taurus","Gemini","Cancer","Leo","Virgo",
+"Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"
+];
+
+signIndex = Math.floor(lambda / 30)
+degree = lambda % 30
+
+-----------------------------------
+7. SOUTH NODE
+-----------------------------------
+southNode = (lambda + 180) % 360
+
+-----------------------------------
+8. OUTPUT UI
+-----------------------------------
+Display:
+
+- North Node Sign
+- Degree (formatted: 12° 34')
+- Full Longitude
+- South Node Sign
+
+-----------------------------------
+9. UI DESIGN
+-----------------------------------
+- Astrology themed (dark + purple/blue gradient)
+- Smooth animations
+- Mobile responsive
+- Loader while calculating
+
+-----------------------------------
+10. ERROR HANDLING
+-----------------------------------
+- If API fails → use fallback automatically
+- Show message: "Using internal calculation for accuracy"
+
+-----------------------------------
+
+11. PERFORMANCE 
+-----------------------------------
+- Fast loading
+- Debounce API calls
+- Cache results for same inputs
+
+-----------------------------------
+OUTPUT:
+Return full working app (HTML + CSS + JS or Node.js)

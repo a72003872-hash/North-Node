@@ -1,0 +1,17 @@
+packages:
+  "framer-motion": "Smooth celestial animations and page transitions"
+  "date-fns": "For formatting and parsing dates"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility function to efficiently merge Tailwind CSS classes"
+
+images:
+  - path: "artifacts/north-node-calculator/public/images/cosmic-bg.png"
+    description: "Abstract mystical deep space background with swirling dark purple, midnight blue, and subtle stardust glowing elements, elegant celestial aesthetic, no text"
+    aspect_ratio: "16:9"
+  - path: "artifacts/north-node-calculator/public/images/zodiac-wheel.png"
+    description: "Minimalist elegant gold esoteric zodiac wheel on transparent background, thin glowing lines, sacred geometry"
+    aspect_ratio: "1:1"
+
+notes:
+  - Using generated API hooks from @workspace/api-client-react
+  - Implementing local caching for identical mutation payloads

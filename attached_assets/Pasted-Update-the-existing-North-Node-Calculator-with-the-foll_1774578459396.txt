@@ -1,0 +1,92 @@
+Update the existing North Node Calculator with the following improvements:
+
+-----------------------------------
+1. REMOVE FALLBACK MESSAGE
+-----------------------------------
+Remove this message completely from UI:
+
+"Using highly accurate internal mathematical calculation as the primary astronomy service was unavailable."
+
+- Do NOT display any fallback or API failure message
+- Calculation should still happen silently in background
+- User should only see final result (no technical details)
+
+-----------------------------------
+2. ADD "CALCULATE AGAIN" BUTTON
+-----------------------------------
+After showing result, display a button:
+
+Button Text: "Calculate Again"
+
+FUNCTIONALITY:
+- On click:
+  - Clear all input fields
+  - Reset city selection
+  - Hide result section
+  - Scroll user back to form (smooth scroll)
+  - Focus on first input field (Birth Date)
+
+-----------------------------------
+3. RESULT UI STRUCTURE
+-----------------------------------
+After calculation, show:
+
+[ RESULT CARD ]
+- North Node Sign
+- Degree
+- Full Longitude
+- South Node
+
+Below result:
+
+[ Calculate Again Button ]
+
+-----------------------------------
+4. IMPLEMENTATION (JS)
+-----------------------------------
+
+Add function:
+
+function resetCalculator() {
+  document.getElementById("birthDate").value = "";
+  document.getElementById("birthTime").value = "";
+  document.getElementById("cityInput").value = "";
+  
+  selectedLat = null;
+  selectedLng = null;
+
+  document.getElementById("resultSection").style.display = "none";
+
+  window.scrollTo({
+    top: document.getElementById("formSection").offsetTop,
+    behavior: "smooth"
+  });
+
+  document.getElementById("birthDate").focus();
+}
+
+-----------------------------------
+5. BUTTON HTML
+-----------------------------------
+
+<button onclick="resetCalculator()" class="recalculate-btn">
+  Calculate Again
+</button>
+
+-----------------------------------
+6. UI IMPROVEMENT
+-----------------------------------
+- Style button as primary CTA
+- Add hover effect
+- Add slight animation (fade-in after result)
+
+-----------------------------------
+7. IMPORTANT UX RULE
+-----------------------------------
+- Never show API errors
+- Never show fallback message
+- Keep experience clean and instant like a premium tool
+
+-----------------------------------
+OUTPUT:
+Return updated full working code with these improvements

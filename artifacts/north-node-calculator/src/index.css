@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: 'Cinzel', serif;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+
+  --color-background: hsl(240 60% 4%);
+  --color-foreground: hsl(210 40% 98%);
+  
+  --color-primary: hsl(270 70% 60%);
+  --color-primary-foreground: hsl(210 40% 98%);
+  
+  --color-secondary: hsl(230 40% 15%);
+  --color-secondary-foreground: hsl(210 40% 98%);
+  
+  --color-muted: hsl(240 30% 12%);
+  --color-muted-foreground: hsl(240 20% 65%);
+  
+  --color-accent: hsl(290 80% 65%);
+  --color-accent-foreground: hsl(210 40% 98%);
+  
+  --color-destructive: hsl(0 80% 60%);
+  --color-destructive-foreground: hsl(210 40% 98%);
+  
+  --color-border: hsl(240 40% 20%);
+  --color-ring: hsl(270 70% 60%);
+  
+  --color-card: hsl(240 50% 6% / 0.6);
+  --color-card-foreground: hsl(210 40% 98%);
+  
+  --color-popover: hsl(240 50% 6%);
+  --color-popover-foreground: hsl(210 40% 98%);
+
+  --animate-spin-slow: spin 3s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+:root {
+  --background: 240 60% 4%;
+  --foreground: 210 40% 98%;
+  --border: 240 40% 20%;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.4)); }
+  50% { opacity: 0.8; filter: drop-shadow(0 0 16px rgba(168, 85, 247, 0.8)); }
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased font-sans min-h-screen overflow-x-hidden;
+    background-color: #050511;
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(76, 29, 149, 0.15), transparent 25%),
+      radial-gradient(circle at 85% 30%, rgba(30, 58, 138, 0.15), transparent 25%);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply tracking-wide;
+  }
+}
+
+.glass-panel {
+  @apply bg-black/40 backdrop-blur-xl border border-white/10 shadow-2xl;
+}
+
+.cosmic-gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-fuchsia-300 to-indigo-400;
+}
+
+/* Custom Scrollbar for dropdowns */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.3);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.6);
+}
